@@ -1,0 +1,10 @@
+{
+  "name": "ardi/api-php-native",
+  "description": "API PHP Native Project",
+  "autoload": {
+    "psr-4": {
+      "Src\\": "src/"
+    }
+  },
+  "require": {}
+}
