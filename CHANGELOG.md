@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0] - 2025-11-12 //ubah saat added di perbaharui
+## [1.0.0] - 2025-11-13 //ubah saat added di perbaharui
 
 ### Added
 - Struktur proyek PHP Native

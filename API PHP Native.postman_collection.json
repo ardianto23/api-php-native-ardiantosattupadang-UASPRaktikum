@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "API PHP Native ardiantosattupadang (Praktikum Pemograman Jaringan)",
-    "_postman_id": "5b3f0e7e-0c3e-47f5-8e8a-00a1example",
+    "name": "api-php-native-ardiantosattupadang (Praktikum Pemograman Jaringan)",
+    "_postman_id": "e83535e6-f0fd-4283-ac6a-1388b2af0423",
     "description": "Postman Collection untuk API PHP Native (Praktikum Pemrograman Jaringan)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -26,7 +26,7 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
-          "raw": "{\n    \"email\": \"admin1@gmail.com\",\n    \"password\": \"ardiantosattupadang\"\n}"
+          "raw": "{\n    \"email\": \"Admin1@gmail.com\",\n    \"password\": \"ardiantosattupadang\"\n}"
         },
         "url": {
           "raw": "http://localhost/api-php-native-ardiantosattupadang/public/api/v1/auth/login",
@@ -59,7 +59,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n    \"name\": \"Ardianto\",\n    \"email\": \"admin1@gmail.com\",\n    \"password\": \"ardiantosattupadang\",\n    \"role\": \"user\"\n}"
+          "raw": "{\n    \"name\": \"Ardianto\",\n    \"email\": \"Admin1@gmail.com\",\n    \"password\": \"ardiantosattupadang\",\n    \"role\": \"user\"\n}"
         },
         "url": {
           "raw": "http://localhost/api-php-native-ardiantosattupadang/public/api/v1/users",

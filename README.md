@@ -70,12 +70,12 @@ sql
 Copy code
 INSERT INTO users (name,email,password_hash,role)
 VALUES (
-  'admin1@gmail.com', //digantidisni menampilkan
-  'admin1@gmail.com',//email di databases
-  '$2y$10$EXAMPLEHASHREPLACEME',//sama ini juga
-  'admin'//Role harus User
+  'Admin1@gmail.com', 
+  'Admin1@gmail.com',
+  '$2b$12$L2Q8AbH.sv5H.nLgDQcNjekqU1aZLPAoSmTAPgsWQ.Y...',
+  'user'
 );
-(Ganti $2y$10$EXAMPLEHASHREPLACEME dengan hasil password_hash('maleo12', PASSWORD_DEFAULT).)
+(Ganti $2y$10$EXAMPLEHASHREPLACEME dengan hasil password_hash('$2b$12$L2Q8AbH.sv5H.nLgDQcNjekqU1aZLPAoSmTAPgsWQ.Y...', PASSWORD_DEFAULT).)
 
 3️⃣ Jalankan Server
 Jalankan server lokal:
@@ -92,31 +92,60 @@ http://localhost:8000/api/v1/health
 4️⃣ Akun Default
 makefile
 Copy code
-Email: admin1@
+Email: Admin1@
 Password: ardiantosattupadang //dimasukkan kodenya kalau lupa hash lagi 
 📂 Struktur Folder
 pgsql
 Copy code
 api-php-native-ardiantosattupadang/
-├── public/
-│   ├── index.php
-│   └── .htaccess
-├── src/
-│   ├── Controllers/
-│   ├── Helpers/
-│   ├── Middlewares/
-│   ├── Repositories/
-│   └── Validation/
 ├── config/
 │   └── env.php
-├── uploads/
 ├── logs/
-├── README.md
-├── openapi-lite.yaml
+├── public/
+│   ├── .htaccess
+│   └── index.php
+├── src/
+│   ├── Config/ 
+│   │   ├──FYP/
+│   │   └──Database.php
+│   ├── Controllers/
+│   │   ├──AuthController.php
+│   │   ├──BaseController.php
+│   │   ├──HealthController.php
+│   │   ├──UploadController.php
+│   │   ├──UserController.php
+│   │   └──VersionController.php
+│   ├── Helpers/
+│   │   ├──Jwt.php
+│   │   ├──RateLimiter.php
+│   │   └──Response.php
+│   ├── Middlewares/
+│   │   ├──AuthMiddleware.php
+│   │   └──CorsMiddleware.php
+│   ├── Repositories/
+│   │   └──UserRepository.php
+│   └── Validation/
+│       └──Validator.php
+├── uploads/
+│   ├── .htaccess
+│   └── image dan file yang di upload dan namanya terHash.
+├── vendor/
+│   ├── composer/
+│   │   ├── autoload_classmap.php
+│   │   ├── autoload_namespaces.php
+│   │   ├── autoload_psr4.php
+│   │   ├── autoload_real.php
+│   │   ├── autoload_static.php
+│   │   ├── ClassLoader.php
+│   │   └── LICENSE
+│   └── autoload.php
+├── API PHP Native.postman_collection.json
+├── api-contract.php
+├── ard.php
 ├── CHANGELOG.md
-└── API PHP Native.postman_collection.json
-
-//tambahkan kalau ada folder atau file yang ada 
+├── composer.json
+├── openapi-lite.yaml
+└── README.md
 
 🧠 Fitur Utama
 Fitur	Deskripsi
@@ -143,8 +172,8 @@ Body (JSON):
 json
 Copy code
 {
-  "email": "admin1@gmail.com",
-  "password": "ardiantosattupadang"// sesuaikan 
+  "email": "Admin1@gmail.com",
+  "password": "ardiantosattupadang"
 }
 Setelah berhasil login, Postman otomatis menyimpan token di variabel {{token}}.
 
@@ -172,7 +201,7 @@ Contoh:
 
 markdown
 Copy code
-## [1.0.0] - 2025-11-12
+## [1.0.0] - 2025-11-13
 ### Added
 - Routing dasar
 - JWT Auth
@@ -192,7 +221,7 @@ Nama	Keterangan
 Nama:	(ARDIANTO SATTU PADANG)
 NIM:	(223-611-121)
 Kelas:	(D5)
-Dosen Pengampu:	(Ir. Samuel)
+Dosen Pengampu:	(Semuel Yacobus Padang S.Kom.,M.Kom)
 
 📚 Lisensi
 Proyek ini digunakan untuk keperluan pembelajaran Pemrograman Jaringan.
