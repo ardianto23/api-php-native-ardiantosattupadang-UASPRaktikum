@@ -3,7 +3,7 @@ return [
     'db' => [
         'dsn'  => 'mysql:host=127.0.0.1;dbname=apiphp;charset=utf8mb4',
         'user' => 'root',
-        'pass' => ''
+        'pass' => '',
     ],
 
     'app' => [
@@ -13,7 +13,7 @@ return [
         'jwt_secret'      => 'ardianto_sattu_padang29122005899  _>=32_chars',
         'allowed_origins' => [
             'http://localhost:3000',
-            'http://localhost'
-        ]
-    ]
+            'http://localhost',
+        ],
+    ],
 ];

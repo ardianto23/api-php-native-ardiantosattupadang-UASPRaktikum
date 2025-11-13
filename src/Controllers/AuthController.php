@@ -30,7 +30,7 @@ class AuthController extends BaseController
             "name" => $user['name'],
             "role" => $user['role'],
             "iat"  => time(),
-            "exp"  => time() + 3600 // Token expire 1 jam
+            "exp"  => time() + 3600
         ];
 
         $token = Jwt::sign($payload, $this->cfg['app']['jwt_secret']);
@@ -47,7 +47,6 @@ class AuthController extends BaseController
         ]);
     }
 
-    // ✅ Tambahkan method check token
     public function check()
     {
         $auth = \Src\Middlewares\AuthMiddleware::user($this->cfg);

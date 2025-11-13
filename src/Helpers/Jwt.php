@@ -3,13 +3,11 @@ namespace Src\Helpers;
 
 class Jwt
 {
-    // Fungsi untuk encoding base64 URL-safe
     public static function base64url(string $data): string
     {
         return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
     }
 
-    // Membuat JWT token
     public static function sign(array $payload, string $secret, string $alg = 'HS256'): string
     {
         $header = ['typ' => 'JWT', 'alg' => $alg];
@@ -25,7 +23,6 @@ class Jwt
         return implode('.', $segments);
     }
 
-    // Verifikasi JWT token
     public static function verify(string $jwt, string $secret): ?array
     {
         $parts = explode('.', $jwt);
@@ -45,7 +42,6 @@ class Jwt
 
         $payload = json_decode(base64_decode(strtr($payload64, '-_', '+/')), true);
 
-        // Cek apakah token sudah kadaluarsa
         if (isset($payload['exp']) && time() > $payload['exp']) {
             return null;
         }

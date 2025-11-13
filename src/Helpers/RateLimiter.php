@@ -21,13 +21,11 @@ class RateLimiter
 
         $data = &$_SESSION['rate_limit'][$key];
 
-        // reset jika lewat batas waktu
         if ($now - $data['time'] > $seconds) {
             $data['count'] = 0;
             $data['time'] = $now;
         }
 
-        // jika sudah lebih dari limit
         if ($data['count'] >= $limit) {
             return false;
         }

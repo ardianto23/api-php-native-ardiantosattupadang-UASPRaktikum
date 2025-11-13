@@ -1,12 +1,15 @@
 <?php
 namespace Src\Config;
+
 use PDO;
 use PDOException;
 
-class Database {
+class Database
+{
     private static ?PDO $pdo = null;
 
-    public static function conn(array $cfg): PDO {
+    public static function conn(array $cfg): PDO
+    {
         if (!self::$pdo) {
             try {
                 self::$pdo = new PDO(
@@ -22,6 +25,7 @@ class Database {
                 die('Database connection failed: ' . $e->getMessage());
             }
         }
+
         return self::$pdo;
     }
 }
